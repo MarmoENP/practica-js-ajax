@@ -1,0 +1,53 @@
+<script>
+  const btn = document.getElementById('btn-mayor');
+  
+  btn?.addEventListener('click', () => {
+    // Referencias seguras a los elementos
+    const input1 = document.getElementById('num1') as HTMLInputElement;
+    const input2 = document.getElementById('num2') as HTMLInputElement;
+    const resultado = document.getElementById('res-mayor');
+
+    if (!input1 || !input2 || !resultado) return;
+
+    const val1 = input1.value;
+    const val2 = input2.value;
+
+    // Validación: ¿Están vacíos?
+    if (val1 === '' || val2 === '') {
+        resultado.innerHTML = `<span class="text-yellow-400 font-medium">Ingresa ambos números</span>`;
+        return;
+    }
+
+    const n1 = parseFloat(val1);
+    const n2 = parseFloat(val2);
+
+    // Lógica de comparación
+    if (n1 > n2) {
+        resultado.innerHTML = `El mayor es: <span class="text-2xl font-bold text-cyan-400">${n1}</span>`;
+    } else if (n2 > n1) {
+        resultado.innerHTML = `El mayor es: <span class="text-2xl font-bold text-purple-400">${n2}</span>`;
+    } else {
+        resultado.innerHTML = `<span class="text-emerald-400 font-bold text-xl">¡Son iguales!</span>`;
+    }
+  });
+</script>
+
+<div class="flex flex-col gap-4 h-full justify-between">
+    <div class="grid grid-cols-2 gap-3">
+        <div class="space-y-1">
+            <label class="text-xs uppercase text-slate-500 font-bold">Número 1</label>
+            <input type="number" id="num1" class="w-full p-3 rounded-lg bg-slate-900 border border-slate-700 text-white focus:border-cyan-500 outline-none transition-all text-center font-mono" placeholder="0" />
+        </div>
+        <div class="space-y-1">
+            <label class="text-xs uppercase text-slate-500 font-bold">Número 2</label>
+            <input type="number" id="num2" class="w-full p-3 rounded-lg bg-slate-900 border border-slate-700 text-white focus:border-purple-500 outline-none transition-all text-center font-mono" placeholder="0" />
+        </div>
+    </div>
+
+    <div class="space-y-2">
+        <button id="btn-mayor" class="w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-lg transition-all shadow-lg border border-slate-600 hover:border-slate-500">
+            Comparar Números
+        </button>
+        <div id="res-mayor" class="min-h-[3rem] flex items-center justify-center text-lg"></div>
+    </div>
+</div>

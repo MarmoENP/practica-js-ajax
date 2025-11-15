@@ -1,0 +1,87 @@
+<script>
+  const btnFetch = document.getElementById('btn-fetch');
+  
+  btnFetch?.addEventListener('click', async () => {
+      const urlInput = document.getElementById('url-input') as HTMLInputElement;
+      const statusBadge = document.getElementById('status-badge');
+      const statusCode = document.getElementById('status-code');
+      const headersBox = document.getElementById('headers-content');
+      const bodyBox = document.getElementById('body-content');
+
+      if (!urlInput || !statusBadge || !statusCode || !headersBox || !bodyBox) return;
+
+      const url = urlInput.value;
+      
+      // Estado Cargando
+      statusBadge.textContent = "Cargando...";
+      statusBadge.className = "text-yellow-400 animate-pulse font-bold";
+      
+      try {
+          const start = performance.now();
+          const response = await fetch(url);
+          
+          // Estado Completado
+          statusCode.textContent = `${response.status} ${response.statusText}`;
+          statusCode.className = response.ok ? "text-emerald-400 font-bold" : "text-rose-400 font-bold";
+
+          statusBadge.textContent = `Completado (${Math.round(performance.now() - start)}ms)`;
+          statusBadge.className = "text-emerald-400 font-bold";
+
+          // Cabeceras
+          headersBox.innerHTML = '';
+          response.headers.forEach((val, key) => {
+              headersBox.innerHTML += `
+                <div class="flex justify-between border-b border-white/10 py-1 text-xs font-mono">
+                    <span class="text-cyan-300">${key}:</span>
+                    <span class="text-slate-400 truncate max-w-[60%]">${val}</span>
+                </div>`;
+          });
+
+          // Body
+          const text = await response.text();
+          bodyBox.textContent = text.substring(0, 1500) + (text.length > 1500 ? '... (truncado)' : '');
+
+      } catch (error) {
+          statusBadge.textContent = "Error de Conexión";
+          statusBadge.className = "text-rose-500 font-bold";
+          bodyBox.textContent = "Error: Verifique la URL o bloqueo CORS.";
+      }
+  });
+
+  // Auto-llenar URL
+  document.addEventListener('DOMContentLoaded', () => {
+      const input = document.getElementById('url-input') as HTMLInputElement;
+      if(input) input.value = window.location.href;
+  });
+</script>
+
+<div class="space-y-4">
+    <div class="flex gap-2">
+        <input type="text" id="url-input" class="flex-1 p-3 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-sm font-mono focus:border-indigo-500 outline-none transition" />
+        <button id="btn-fetch" class="bg-indigo-600 hover:bg-indigo-500 text-white px-6 rounded-lg font-bold text-sm shadow-lg transition-colors">
+            GET
+        </button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+        <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
+            <span class="text-[10px] uppercase text-slate-500 font-bold tracking-wider block mb-1">Estado</span>
+            <div id="status-badge" class="text-slate-400 text-sm font-medium">Esperando petición...</div>
+        </div>
+        <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
+            <span class="text-[10px] uppercase text-slate-500 font-bold tracking-wider block mb-1">Código HTTP</span>
+            <div id="status-code" class="text-slate-400 text-sm font-mono">-</div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 h-64">
+        <div class="bg-slate-900 p-4 rounded-lg border border-slate-700 overflow-y-auto custom-scrollbar">
+            <span class="text-[10px] uppercase text-slate-500 font-bold tracking-wider block mb-2">Cabeceras</span>
+            <div id="headers-content" class="space-y-1"></div>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-lg border border-slate-800 overflow-y-auto custom-scrollbar">
+            <span class="text-[10px] uppercase text-slate-500 font-bold tracking-wider block mb-2">Respuesta</span>
+            <pre id="body-content" class="text-xs text-slate-400 font-mono whitespace-pre-wrap break-all"></pre>
+        </div>
+    </div>
+</div>

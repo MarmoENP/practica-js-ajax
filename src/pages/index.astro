@@ -1,0 +1,59 @@
+---
+// Importaciones de tus componentes
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+import Palindromo from '../components/Palindromo.astro';
+import Mayor from '../components/Mayor.astro';
+import Vocales from '../components/Vocales.astro';
+import AjaxDemo from '../components/AjaxDemo.astro';
+---
+
+<Layout title="Laboratorio Interactivo | UNIR">
+    <main class="min-h-screen p-6 md:p-12">
+        
+        <header class="max-w-5xl mx-auto text-center mb-16 pt-8">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 mb-6 drop-shadow-sm animate-fade-in">
+                Laboratorio Interactivo
+            </h1>
+            <p class="text-slate-400 text-lg md:text-xl font-light tracking-wide">
+                Tecnologías JavaScript y AJAX
+            </p>
+        </header>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <Card title="1. Palíndromo">
+                <Palindromo />
+            </Card>
+            
+            <Card title="2. Comparador Numérico">
+                <Mayor />
+            </Card>
+
+            <Card title="3 y 4. Análisis de Vocales">
+                <Vocales />
+            </Card>
+
+            <div class="md:col-span-2 lg:col-span-3">
+                <Card title="Monitor de Peticiones AJAX (Fetch API)">
+                    <AjaxDemo />
+                </Card>
+            </div>
+        </div>
+
+        <footer class="text-center text-slate-600 text-sm mt-20 pb-8">
+            Desarrollado con <span class="text-slate-400 font-bold">Astro</span> & <span class="text-cyan-600 font-bold">Tailwind CSS</span>
+        </footer>
+    </main>
+</Layout>
+
+<style>
+    /* Animación suave de entrada */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+        animation: fadeIn 1s ease-out forwards;
+    }
+</style>

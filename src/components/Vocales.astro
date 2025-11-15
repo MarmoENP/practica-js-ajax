@@ -1,0 +1,68 @@
+<script>
+  const procesar = (modo: string) => {
+    const input = document.getElementById('txt-vocales') as HTMLInputElement;
+    const salida = document.getElementById('res-vocales');
+
+    if (!input || !salida) return;
+
+    const texto = input.value.toLowerCase();
+    const coincidencias = texto.match(/[aeiouáéíóúü]/g);
+
+    if (!coincidencias) {
+        salida.innerHTML = `<span class="text-slate-500 italic text-sm">No se encontraron vocales...</span>`;
+        return;
+    }
+
+    if (modo === 'ext') {
+        const unicas = [...new Set(coincidencias)].sort().join(', ');
+        
+        // AQUÍ ESTÁ LA CORRECCIÓN VISUAL:
+        // 1. 'flex items-baseline': Alinea la base de las letras perfectamente.
+        // 2. Quitamos 'tracking-widest' para reducir el espacio entre letras.
+        // 3. Quitamos tamaños grandes para igualar fuentes.
+        salida.innerHTML = `
+            <div class="flex items-baseline gap-2 justify-center">
+                <span class="text-slate-300 text-base">Vocales únicas:</span>
+                <span class="text-emerald-400 font-bold font-mono text-base">${unicas}</span>
+            </div>
+        `;
+    } else {
+        const conteo: Record<string, number> = {};
+        coincidencias.forEach(letra => {
+            conteo[letra] = (conteo[letra] || 0) + 1;
+        });
+
+        salida.innerHTML = Object.entries(conteo)
+            .map(([letra, num]) => 
+                `<span class="inline-flex items-center bg-slate-900 border border-slate-700 px-2 py-1 rounded mr-2 mb-2">
+                    <span class="text-slate-400 text-xs uppercase mr-2">${letra}</span>
+                    <span class="text-cyan-400 font-bold text-sm">${num}</span>
+                </span>`
+            ).join('');
+    }
+  };
+
+  document.getElementById('btn-extraer')?.addEventListener('click', () => procesar('ext'));
+  document.getElementById('btn-contar')?.addEventListener('click', () => procesar('cnt'));
+</script>
+
+<div class="flex flex-col gap-4 h-full justify-between">
+    <textarea 
+        id="txt-vocales" 
+        rows="2" 
+        placeholder="Escribe una frase aquí..." 
+        class="w-full p-3 rounded-lg bg-slate-900 border border-slate-700 text-white focus:border-emerald-500 outline-none transition-all resize-none placeholder:text-slate-600"
+    ></textarea>
+
+    <div class="space-y-3">
+        <div class="flex gap-2">
+            <button id="btn-extraer" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-2 rounded-lg text-sm font-bold transition-colors shadow-lg">
+                Extraer Únicas
+            </button>
+            <button id="btn-contar" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white py-2 rounded-lg text-sm font-bold transition-colors border border-slate-600">
+                Contar Todas
+            </button>
+        </div>
+        <div id="res-vocales" class="min-h-[3rem] bg-slate-900/30 rounded-lg p-2 flex flex-wrap content-center justify-center"></div>
+    </div>
+</div>
